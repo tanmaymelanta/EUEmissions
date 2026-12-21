@@ -391,7 +391,3 @@ Penalty with ICE Navigation Adjustments: €{penalty_ice:,.0f}
         st.markdown("### EU ETS", unsafe_allow_html=True)
         st.code(f"Total EUA: {eua:,.2f}", language="text")
         st.dataframe(eu_ets_df[[col for col in eu_ets_df.columns if not col.endswith('_LCV') and not col.endswith('_WtT') and not col.endswith('_TtW') and not col.endswith('_CO2') and not col.endswith('Total Energy Consumed') and not col.endswith('Total Energy Consumed In Scope')]], hide_index=True)
-
-    with expander("Bunker Price ($/MT)", True):
-        df = pd.read_csv("data/bunker_prices.csv")
-        st.dataframe(df, hide_index=True)
